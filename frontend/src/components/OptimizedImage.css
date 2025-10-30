@@ -1,0 +1,120 @@
+/* Optimized Image Component Styles */
+.optimized-image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #e2e8f0;
+    color: #94a3b8;
+    z-index: 1;
+}
+
+.placeholder-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.6;
+}
+
+.placeholder-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.loading-shimmer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.4) 50%,
+            transparent 100%);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.optimized-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    position: relative;
+}
+
+.optimized-image.loaded {
+    opacity: 1;
+}
+
+.optimized-image.loading {
+    opacity: 0;
+}
+
+/* Error state */
+.optimized-image-container.error .image-placeholder {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.optimized-image-container.error .placeholder-icon::before {
+    content: '⚠️';
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+    .placeholder-icon {
+        font-size: 1.5rem;
+    }
+
+    .placeholder-text {
+        font-size: 0.75rem;
+    }
+}
+
+/* Aspect ratio containers */
+.optimized-image-container.aspect-16-9 {
+    aspect-ratio: 16 / 9;
+}
+
+.optimized-image-container.aspect-4-3 {
+    aspect-ratio: 4 / 3;
+}
+
+.optimized-image-container.aspect-1-1 {
+    aspect-ratio: 1 / 1;
+}
+
+/* Performance improvements */
+.optimized-image {
+    will-change: opacity;
+    transform: translateZ(0);
+}
+
+/* High quality loading for priority images */
+.optimized-image-container.priority .optimized-image {
+    image-rendering: -webkit-optimize-contrast;
+    -ms-interpolation-mode: bicubic;
+    image-rendering: crisp-edges;
+}
